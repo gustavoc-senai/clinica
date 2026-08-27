@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ============================================
+   LEAFET - CORREÇÕES PARA O NEXT.JS
+   ============================================ */
+
+/* Container principal do mapa */
+.leaflet-container {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 400px !important;
+  z-index: 0 !important;
+  background: #f0f0f0 !important;
+  position: relative !important;
+}
+
+/* Controles do mapa (zoom, etc) */
+.leaflet-control-container {
+  z-index: 10 !important;
+}
+
+/* Painéis do mapa (tile, marker, etc) */
+.leaflet-pane {
+  z-index: 1 !important;
+}
+
+/* Topo e rodapé do mapa */
+.leaflet-top,
+.leaflet-bottom {
+  z-index: 10 !important;
+}
+
+/* Corrigir posicionamento dos marcadores */
+.leaflet-marker-pane {
+  z-index: 5 !important;
+}
+
+/* Corrigir popups */
+.leaflet-popup-pane {
+  z-index: 6 !important;
+}
+
+/* Corrigir tooltips */
+.leaflet-tooltip-pane {
+  z-index: 7 !important;
+}
+
+/* Garantir que o mapa fique atrás dos modais */
+.leaflet-container {
+  position: relative !important;
+}
+
+/* Corrigir imagens dos marcadores no Next.js */
+.leaflet-default-icon-path {
+  background-image: url(https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png) !important;
+}
+
+/* Ajuste para telas menores */
+@media (max-width: 768px) {
+  .leaflet-container {
+    height: 300px !important;
+    min-height: 300px !important;
+  }
+}
+
+/* Animações */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Garantir que o mapa tenha altura */
+.map-container {
+  height: 500px !important;
+  width: 100% !important;
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 12px !important;
+}
+
+.map-container .leaflet-container {
+  height: 100% !important;
+  width: 100% !important;
+}
